@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+    .login-container {
+      display: flex;
+      height: 100vh;
+    }
+    .login-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f4f4;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-form::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(0, 43, 91, 0.08), transparent 40%),
+                  radial-gradient(circle at 70% 70%, rgba(0, 43, 91, 0.05), transparent 40%);
+      animation: movePattern 12s linear infinite;
+      z-index: 0;
+    }
+    @keyframes movePattern {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-5%, -5%); }
+      100% { transform: translate(0, 0); }
+    }
+    .login-form h2 {
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .login-form input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      z-index: 1;
+    }
+    .login-form button {
+      padding: 10px 20px;
+      background-color: #002B5B;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      z-index: 1;
+    }
+    .login-form button:hover {
+      background-color: #004080;
+    }
+    .login-image {
+      flex: 1;
+      background-image: url('https://img.freepik.com/free-photo/vertical-shot-crowded-soccer-stadium-cloudy-sky_181624-18363.jpg?w=1800');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-form">
+      <h2>Giriş Yap</h2>
+      <input type="text" id="username" placeholder="E-posta">
+      <input type="password" id="password" placeholder="Şifre">
+      <button onclick="login()">Giriş</button>
+    </div>
+    <div class="login-image"></div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      const validEmail = "tncyslntrk@gmail.com";
+      const validPassword = "Ectb.2024";
+
+      if (user === validEmail && pass === validPassword) {
+        localStorage.setItem("girisYapildi", "true"); // 🔐 Giriş bilgisini sakla
+        window.location.href = "index.html";           // ✅ Anasayfaya yönlendir
+      } else {
+        alert("Kullanıcı adı veya şifre yanlış!");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sporcu Bilgisi</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Fontlar ve iconlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Stiller -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @keyframes fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f4f4;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInDown 1s ease-out forwards;
+}
+
+    nav {
+      width: 100%;
+      background: #fff;
+      border-bottom: 3px solid #0073e6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo img {
+      height: 50px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+      display: inline-block;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #FFD700;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      transform: scale(1.1);
+      color: #FFD700;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      transform: translateY(-50%);
+      color: white;
+      z-index: 2;
+      padding: 20px 30px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .form-actions {
+      margin-top: 20px;
+    }
+
+    .form-actions button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #2ecc71;
+      color: white;
+    }
+
+    .student-list {
+      margin-top: 30px;
+    }
+
+    .student-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .student-item span {
+      font-weight: 500;
+    }
+
+    .student-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-left: 10px;
+    }
+
+    .student-actions .fa-trash {
+      color: #e74c3c;
+    }
+
+    .student-actions .fa-pen {
+      color: #2980b9;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .modal-content button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .confirm {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .cancel {
+      background-color: #ccc;
+    }
+
+    footer {
+      background-color: #002B5B;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .footer-column {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .footer-column ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #bbb;
+    }
+    .fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.fade-in.delay-1 { animation-delay: 0.3s; }
+.fade-in.delay-2 { animation-delay: 0.6s; }
+.fade-in.delay-3 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+</head>
+<body>
+<nav style="background-color:#002B5B; padding: 10px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); position: sticky; top: 0; z-index: 1000;">
+<div class="logo">
+  <a href="index.html">
+    <img src="logo.png" alt="APC Logo" style="height: 50px;">
+  </a>
+</div>
+  <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+    <li><a href="index.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Anasayfa</a></li>
+    <li><a href="sporcu-bilgisi.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Sporcu Bilgisi</a></li>
+    <li><a href="antreman-saatleri.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Antreman Saatleri</a></li>
+    <li><a href="ödeme-bilgileri.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Ödeme Bilgileri</a></li>
+    <li><a href="antreman-takip.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Antreman Takip</a></li>
+  </ul>
+</nav>
+  <section class="hero">
+    <img src="https://img.freepik.com/free-photo/view-empty-soccer-stadium-with-fantasy-dreamy-sky_23-2151563108.jpg" alt="Slider">
+<div class="hero-text fade-in delay-1">
+  <h1>Sporcu Bilgi Alanı</h1>
+</div>
+  </section>
+
+  <div class="container">
+    <div class="form-group">
+      <label for="ad">Ad Soyad</label>
+      <input type="text" id="ad">
+      <div id="error-ad" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="yas">Yaş</label>
+      <input type="number" id="yas">
+      <div id="error-yas" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="boy">Boy (cm)</label>
+      <input type="number" id="boy">
+      <div id="error-boy" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="kilo">Kilo (kg)</label>
+      <input type="number" id="kilo">
+      <div id="error-kilo" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="takim">Takım</label>
+      <input type="text" id="takim">
+      <div id="error-takim" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="grup">Grup</label>
+      <select id="grup">
+        <option value="">Grup Seçin</option>
+        <option value="U10">U10</option>
+        <option value="U11">U11</option>
+        <option value="U12">U12</option>
+        <option value="U13">U13</option>
+        <option value="U14">U14</option>
+        <option value="U15">U15</option>
+        <option value="U16">U16</option>
+        <option value="U17">U17</option>
+        <option value="U18">U18</option>
+        <option value="U19">U19</option>
+        <option value="U19">A Takım</option>
+      </select>
+      <div id="error-grup" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="mevki">Mevki</label>
+      <select id="mevki">
+        <option value="">Mevki Seçin</option>
+        <option value="Kaleci">Kaleci</option>
+        <option value="Sağ Bek">Sağ Bek</option>
+        <option value="Sol Bek">Sol Bek</option>
+        <option value="Stoper">Stoper</option>
+        <option value="Ön Libero">Ön Libero</option>
+        <option value="Orta Saha">Orta Saha</option>
+        <option value="10 Numara">10 Numara</option>
+        <option value="Sağ Kanat">Sağ Kanat</option>
+        <option value="Sol Kanat">Sol Kanat</option>
+        <option value="Forvet">Forvet</option>
+      </select>
+      <div id="error-mevki" class="error-message"></div>
+    </div>
+    <div class="form-group">
+      <label for="durum">Durum</label>
+      <select id="durum">
+        <option value="">Durum Seçin</option>
+        <option value="Sağlıklı">Sağlıklı</option>
+        <option value="Sakatlandı">Sakatlandı</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="profil">Profil Fotoğrafı</label>
+      <input type="file" id="profil" accept="image/*">
+    </div>
+    <div class="form-actions">
+      <button onclick="sporcuEkle()">Ekle</button>
+    </div>
+    <div class="student-list" id="studentList"></div>
+  </div>
+
+  <div class="modal" id="confirmModal">
+    <div class="modal-content">
+      <p>Silmek istediğinize emin misiniz?</p>
+      <button class="confirm" onclick="onaylaSil()">Evet</button>
+      <button class="cancel" onclick="kapatModal()">Hayır</button>
+    </div>
+  </div>
+
+  <script>
+  let silinecekEleman = null;
+  window.onload = () => {
+    const kayitlar = JSON.parse(localStorage.getItem("sporcular")) || [];
+    kayitlar.forEach(html => {
+      document.getElementById("studentList").innerHTML += html;
+    });
+  };
+
+  function sporcuEkle() {
+    const ad = document.getElementById("ad").value.trim();
+    const yas = document.getElementById("yas").value.trim();
+    const boy = document.getElementById("boy").value.trim();
+    const kilo = document.getElementById("kilo").value.trim();
+    const takim = document.getElementById("takim").value.trim();
+    const grup = document.getElementById("grup").value;
+    const mevki = document.getElementById("mevki").value;
+    const durum = document.getElementById("durum").value;
+    const profilDosya = document.getElementById("profil").files[0];
+
+    let hata = false;
+    ["ad", "yas", "boy", "kilo", "takim", "grup", "mevki"].forEach(id => {
+      document.getElementById("error-" + id).innerText = "";
+    });
+
+    if (!ad) { document.getElementById("error-ad").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!yas) { document.getElementById("error-yas").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!boy) { document.getElementById("error-boy").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!kilo) { document.getElementById("error-kilo").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!takim) { document.getElementById("error-takim").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!grup) { document.getElementById("error-grup").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+    if (!mevki) { document.getElementById("error-mevki").innerText = "Lütfen bu alanı doldurunuz"; hata = true; }
+
+    if (hata) return;
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const profilURL = e.target.result;
+
+      const yeni = document.createElement("div");
+      yeni.className = "student-item";
+      yeni.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="${profilURL}" alt="Profil" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #ccc;">
+          <div>
+            <span><strong>${ad}</strong></span><br>
+            <span>Yaş: ${yas} | Boy: ${boy} cm | Kilo: ${kilo} kg</span><br>
+            <span>Takım: ${takim} | Grup: ${grup} | Mevki: ${mevki} | Durum: ${durum || "Belirtilmedi"}</span>
+          </div>
+        </div>
+        <div class="student-actions">
+          <button onclick="location.href='oyuncu-düzenleme.html?ad=${encodeURIComponent(ad)}'">
+            <i class="fas fa-pen"></i>
+          </button>
+          <button onclick="onayModalAc(this)"><i class="fas fa-trash"></i></button>
+        </div>
+      `;
+
+      document.getElementById("studentList").appendChild(yeni);
+      localStorage.setItem("sporcular", JSON.stringify(Array.from(document.getElementById("studentList").children).map(c => c.outerHTML)));
+
+      ["ad", "yas", "boy", "kilo", "takim", "grup", "mevki", "durum", "profil"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    };
+
+    if (profilDosya) {
+      reader.readAsDataURL(profilDosya);
+    } else {
+      alert("Profil fotoğrafı eklemeniz önerilir.");
+    }
+  }
+
+  function onayModalAc(btn) {
+    silinecekEleman = btn.closest(".student-item");
+    document.getElementById("confirmModal").style.display = "flex";
+  }
+
+  function onaylaSil() {
+    silinecekEleman.remove();
+    localStorage.setItem("sporcular", JSON.stringify(Array.from(document.getElementById("studentList").children).map(c => c.outerHTML)));
+    document.getElementById("confirmModal").style.display = "none";
+  }
+
+  function kapatModal() {
+    document.getElementById("confirmModal").style.display = "none";
+  }
+</script>
+
+<footer>
+ <div class="footer-container">
+    <div class="footer-column">
+      <h4>Hakkımızda</h4>
+      <p>Bu sistem öğrenci yönetimi, antrenman planlaması ve ödeme takibi için tasarlanmıştır. Sporcu gelişimini dijitalleştiriyoruz.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Hızlı Erişim</h4>
+      <ul>
+        <li><a href="#">Ana Sayfa</a></li>
+        <li><a href="#">Sporcu Yönetimi</a></li>
+        <li><a href="#">Antreman Saatleri</a></li>
+        <li><a href="#">Ödeme Takibi</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="#">yetenekplus@ornekmail.com</a></li>
+        <li><a href="#">+90 536 357 00 91</a></li>
+        <li><a href="#">Trabzon, Türkiye</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Öğrenci Yönetim Sistemi. Tüm hakları saklıdır.
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ödeme Bilgileri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: #f4f4f4; }
+
+    nav {
+      background-color:#002B5B;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo img { height: 50px; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 615px;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      transform: translateY(-50%);
+      text-align: left;
+      color: white;
+      z-index: 2;
+      font-family: 'Poppins', sans-serif;
+    }
+    .hero-text h1 {
+      font-size: 56px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .hero-text p {
+      font-size: 24px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #002B5B;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 20px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .student-list {
+      margin-top: 30px;
+    }
+    .student-item {
+      padding: 15px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .student-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-left: 10px;
+    }
+    .student-actions .fa-trash { color: #e74c3c; }
+
+    footer {
+      background-color: #002B5B;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .footer-column {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #fff;
+    }
+    .footer-column ul {
+      list-style: none;
+    }
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    .footer-column ul li a:hover {
+      color: #fff;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #bbb;
+    }
+    /* Fade-in Animasyon */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-in.delay-1 { transition-delay: 0.2s; }
+.fade-in.delay-2 { transition-delay: 0.4s; }
+.fade-in.delay-3 { transition-delay: 0.6s; }
+  </style>
+</head>
+<body class="fade-in">
+
+<nav>
+  <div class="logo">
+    <a href="index.html">
+      <img src="logo.png" alt="Logo">
+    </a>
+  </div>
+ <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+    <li><a href="index.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Anasayfa</a></li>
+    <li><a href="sporcu-bilgisi.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Sporcu Bilgisi</a></li>
+    <li><a href="antreman-saatleri.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Antreman Saatleri</a></li>
+    <li><a href="ödeme-bilgileri.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Ödeme Bilgileri</a></li>
+    <li><a href="antreman-takip.html" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500;">Antreman Takip</a></li>
+  </ul>
+</nav>
+
+<!-- SLIDER -->
+<section class="hero">
+  <img src="slider-2.jpg" alt="Slider">
+  <div class="hero-text fade-in delay-1">
+    <h1>Sınırlarını Aş, Gücünü Keşfet.</h1>
+    <p>Athletic Performance Center İle Zirveye Koş!</p>
+  </div>
+</section>
+
+<div class="container fade-in delay-2">
+  <h1>Ödeme Bilgileri</h1>
+  <div class="form-group">
+    <label for="isim">Ad Soyad</label>
+    <select id="isim"></select>
+  </div>
+  <div class="form-group">
+    <label for="ucret">İdman Başına Ücret (₺)</label>
+    <input type="number" id="ucret" placeholder="Örn: 50">
+  </div>
+  <div class="form-group">
+    <label for="idmanSayisi">Toplam İdman Sayısı</label>
+    <input type="number" id="idmanSayisi" placeholder="Örn: 12">
+  </div>
+  <button onclick="odemeEkle()">Ekle</button>
+  <div class="student-list" id="liste"></div>
+</div>
+
+<footer class="fade-in delay-3">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h4>Hakkımızda</h4>
+      <p>Bu sistem öğrenci yönetimi, antrenman planlaması ve ödeme takibi için tasarlanmıştır. Sporcu gelişimini dijitalleştiriyoruz.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Hızlı Erişim</h4>
+      <ul>
+        <li><a href="#">Ana Sayfa</a></li>
+        <li><a href="#">Sporcu Yönetimi</a></li>
+        <li><a href="#">Antreman Saatleri</a></li>
+        <li><a href="#">Ödeme Takibi</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="#">yetenekplus@ornekmail.com</a></li>
+        <li><a href="#">+90 536 357 00 91</a></li>
+        <li><a href="#">Trabzon, Türkiye</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Öğrenci Yönetim Sistemi. Tüm hakları saklıdır.
+  </div>
+</footer>
+
+<script>
+window.onload = () => {
+  const isimSelect = document.getElementById("isim");
+  const sporcular = JSON.parse(localStorage.getItem("sporcular")) || [];
+  const adlar = new Set();
+
+  sporcular.forEach(html => {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    const adSpan = doc.querySelector(".student-item span");
+    if (adSpan) adlar.add(adSpan.textContent.trim());
+  });
+
+  adlar.forEach(ad => {
+    const option = document.createElement("option");
+    option.value = ad;
+    option.textContent = ad;
+    isimSelect.appendChild(option);
+  });
+
+  const kayitliOdeme = JSON.parse(localStorage.getItem("odemeListesi")) || [];
+  kayitliOdeme.forEach(obj => yeniSatirEkle(obj.isim, obj.ucret, obj.idmanSayisi));
+};
+
+function odemeEkle() {
+  const isim = document.getElementById("isim").value.trim();
+  const ucret = document.getElementById("ucret").value.trim();
+  const idmanSayisi = document.getElementById("idmanSayisi").value.trim();
+
+  if (!isim || !ucret || !idmanSayisi) {
+    alert("Lütfen tüm alanları doldurun.");
+    return;
+  }
+
+  yeniSatirEkle(isim, ucret, idmanSayisi);
+
+  const kayitli = JSON.parse(localStorage.getItem("odemeListesi")) || [];
+  kayitli.push({ isim, ucret, idmanSayisi });
+  localStorage.setItem("odemeListesi", JSON.stringify(kayitli));
+
+  document.getElementById("ucret").value = "";
+  document.getElementById("idmanSayisi").value = "";
+}
+
+function yeniSatirEkle(isim, ucret, idmanSayisi) {
+  const toplam = ucret * idmanSayisi;
+  const div = document.createElement("div");
+  div.className = "student-item";
+  div.innerHTML = `<span><strong>${isim}</strong><br>İdman Ücreti: ${ucret}₺ x ${idmanSayisi} = <strong>${toplam}₺</strong></span>
+    <div class="student-actions">
+      <button onclick="silOdeme(this)"><i class="fas fa-trash"></i></button>
+    </div>`;
+  document.getElementById("liste").appendChild(div);
+}
+
+function silOdeme(btn) {
+  const div = btn.closest(".student-item");
+  div.remove();
+  const liste = Array.from(document.querySelectorAll(".student-item")).map(e => {
+    const span = e.querySelector("span").textContent;
+    const matches = span.match(/(.*)İdman Ücreti: (\d+)₺ x (\d+)/);
+    if (matches) {
+      return {
+        isim: matches[1].trim(),
+        ucret: matches[2],
+        idmanSayisi: matches[3]
+      };
+    }
+    return null;
+  }).filter(Boolean);
+  localStorage.setItem("odemeListesi", JSON.stringify(liste));
+}
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("show");
+
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  });
+</script>
+
+</body>
+</html>
